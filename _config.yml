@@ -31,9 +31,9 @@ og_image: ""
 # Giscus comments — fill these in after setting up at https://giscus.app
 giscus:
   repo: "anirbanbagchi/anirbanbagchi.github.io"
-  repo_id: "R_kgDOR9flEw"
+  repo_id: "__GISCUS_REPO_ID__"
   category: "General"
-  category_id: "DIC_kwDOR9flE84C6aQk"
+  category_id: "__GISCUS_CATEGORY_ID__"
   mapping: "pathname"
   theme: "preferred_color_scheme"
 
