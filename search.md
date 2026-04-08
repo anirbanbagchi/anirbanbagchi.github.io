@@ -11,8 +11,8 @@ permalink: /search/
       id="search-input"
       class="search-input"
       type="search"
-      placeholder="Search posts…"
-      aria-label="Search posts"
+      placeholder="Search by keyword, tag from all posts..."
+      aria-label="Search by keyword, tag from all posts"
       autofocus
     />
   </div>

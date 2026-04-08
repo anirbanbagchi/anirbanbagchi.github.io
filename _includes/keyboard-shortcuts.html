@@ -1,0 +1,67 @@
+<script>
+(function() {
+  var modal = null;
+
+  document.addEventListener('keydown', function(e) {
+    var tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+    if (e.key === '/') {
+      e.preventDefault();
+      var input = document.querySelector('#search-input');
+      if (input) { input.focus(); }
+      else { window.location.href = '/search/'; }
+    } else if (e.key === 't' || e.key === 'T') {
+      var toggle = document.getElementById('theme-toggle');
+      if (toggle) toggle.click();
+    } else if (e.key === '?') {
+      modal ? closeModal() : openModal();
+    } else if (e.key === 'Escape' && modal) {
+      closeModal();
+    }
+  });
+
+  function openModal() {
+    modal = document.createElement('div');
+    modal.className = 'shortcuts-overlay';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Keyboard shortcuts');
+    modal.innerHTML =
+      '<div class="shortcuts-modal">' +
+        '<div class="shortcuts-header">' +
+          '<span class="shortcuts-title">Keyboard Shortcuts</span>' +
+          '<button class="shortcuts-close" aria-label="Close">\u00d7</button>' +
+        '</div>' +
+        '<ul class="shortcuts-list">' +
+          '<li><kbd>/</kbd><span>Focus search</span></li>' +
+          '<li><kbd>T</kbd><span>Toggle dark mode</span></li>' +
+          '<li><kbd>?</kbd><span>Show this help</span></li>' +
+          '<li><kbd>Esc</kbd><span>Close dialogs</span></li>' +
+        '</ul>' +
+      '</div>';
+    modal.querySelector('.shortcuts-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
+    document.body.appendChild(modal);
+    modal.querySelector('.shortcuts-close').focus();
+  }
+
+  function closeModal() {
+    if (modal) { modal.remove(); modal = null; }
+  }
+
+  // Add ? hint button to header
+  var headerInner = document.querySelector('.site-header-inner');
+  if (headerInner) {
+    var hint = document.createElement('button');
+    hint.className = 'shortcuts-hint';
+    hint.setAttribute('aria-label', 'Keyboard shortcuts (press ?)');
+    hint.setAttribute('title', 'Keyboard shortcuts');
+    hint.textContent = '?';
+    hint.addEventListener('click', function() { modal ? closeModal() : openModal(); });
+    var actions = headerInner.querySelector('.header-actions');
+    if (actions) actions.insertBefore(hint, actions.firstChild);
+  }
+})();
+</script>
