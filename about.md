@@ -10,7 +10,7 @@ Data Architecture and Engineering leader based in Chicago, IL, with 14 years of 
 
 ---
 
-## Some of the Work
+## Some of the Works
 
 * **Global Customer Data Hub** – Designed enterprise data architecture for Financial Company supporting global transactions, analytics, and regulatory reporting using Medallion architecture on Azure Databricks and Delta Lake.
 * **PHI/HIPAA-Compliant Data Platform** – Architecting a compliant data platform at MedTech company with data classification, access control, and end-to-end observability via Datadog.
@@ -20,7 +20,7 @@ Data Architecture and Engineering leader based in Chicago, IL, with 14 years of 
 
 ---
 
-### Certifications & Training
+## Certifications & Training
 
 * Azure Databricks Platform Architect
 * AWS Databricks Platform Architect
@@ -35,6 +35,14 @@ Data Architecture and Engineering leader based in Chicago, IL, with 14 years of 
 
 ---
 
-### Education
+## Education
 
 **Bachelor of Technology, Computer Science & Engineering**, West Bengal University of Technology, 2007 – 2011
+
+---
+
+## Employment
+
+* **Edwards Lifesciences**, 2025 - Present
+* **StoneX Group Inc.**, 2021 - 2025
+* **Cognizant Technology Solutions**, 2012 - 2021

@@ -1,5 +1,5 @@
 {% if site.giscus.repo_id and site.giscus.repo_id != "" %}
-<div class="comments-section mt-5 pt-4 border-top">
+<div class="comments-section">
   <h4 class="comments-title">Comments</h4>
   <script src="https://giscus.app/client.js"
     data-repo="{{ site.giscus.repo }}"
@@ -11,10 +11,28 @@
     data-reactions-enabled="1"
     data-emit-metadata="0"
     data-input-position="bottom"
-    data-theme="{{ site.giscus.theme }}"
+    data-theme="light"
     data-lang="en"
     crossorigin="anonymous"
     async>
   </script>
 </div>
+<script>
+(function() {
+  function syncGiscusTheme() {
+    var theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    var frame = document.querySelector('iframe.giscus-frame');
+    if (frame) {
+      frame.contentWindow.postMessage(
+        { giscus: { setConfig: { theme: theme } } },
+        'https://giscus.app'
+      );
+    }
+  }
+  // Sync on load and whenever the theme toggle fires
+  document.addEventListener('DOMContentLoaded', syncGiscusTheme);
+  var obs = new MutationObserver(syncGiscusTheme);
+  obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+</script>
 {% endif %}

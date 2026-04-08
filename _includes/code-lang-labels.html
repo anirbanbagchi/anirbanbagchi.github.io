@@ -1,0 +1,16 @@
+<script>
+(function() {
+  document.querySelectorAll('div.highlight').forEach(function(block) {
+    var code = block.querySelector('code[class]');
+    if (!code) return;
+    var lang = Array.from(code.classList).find(function(c) {
+      return c.startsWith('language-');
+    });
+    if (!lang) return;
+    var label = lang.replace('language-', '');
+    var skip = ['plaintext', 'text', 'nohighlight', 'mermaid'];
+    if (!label || skip.indexOf(label) !== -1) return;
+    block.setAttribute('data-language', label);
+  });
+})();
+</script>

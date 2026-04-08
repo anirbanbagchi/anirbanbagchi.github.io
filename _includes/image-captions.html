@@ -1,0 +1,18 @@
+<script>
+(function() {
+  var article = document.querySelector('.blog-main');
+  if (!article) return;
+  article.querySelectorAll('img[alt]').forEach(function(img) {
+    var alt = img.getAttribute('alt');
+    if (!alt || !alt.trim() || img.closest('figure')) return;
+    var figure = document.createElement('figure');
+    figure.className = 'post-figure';
+    img.parentNode.insertBefore(figure, img);
+    figure.appendChild(img);
+    var caption = document.createElement('figcaption');
+    caption.className = 'post-caption';
+    caption.textContent = alt;
+    figure.appendChild(caption);
+  });
+})();
+</script>

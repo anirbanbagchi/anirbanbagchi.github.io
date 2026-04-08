@@ -31,11 +31,21 @@ og_image: ""
 # Giscus comments — fill these in after setting up at https://giscus.app
 giscus:
   repo: "anirbanbagchi/anirbanbagchi.github.io"
-  repo_id: ""
+  repo_id: "R_kgDOR9flEw"
   category: "General"
-  category_id: ""
+  category_id: "DIC_kwDOR9flE84C6aQk"
   mapping: "pathname"
-  theme: "light"
+  theme: "preferred_color_scheme"
+
+# Front matter defaults — posts automatically get layout and toc enabled.
+# Add `description: "..."` to any post's front matter to control the meta description.
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      toc: true
 
 markdown: kramdown
 kramdown:

@@ -1,0 +1,35 @@
+<script>
+(function() {
+  var tocLinks = document.querySelectorAll('.toc-item a');
+  if (!tocLinks.length) return;
+
+  var headings = Array.from(tocLinks).map(function(link) {
+    var id = link.getAttribute('href').slice(1);
+    return document.getElementById(id);
+  }).filter(Boolean);
+
+  if (!headings.length) return;
+
+  var current = null;
+
+  function update() {
+    var scrollY = window.scrollY + 120;
+    var active = null;
+    for (var i = headings.length - 1; i >= 0; i--) {
+      if (headings[i].offsetTop <= scrollY) {
+        active = headings[i].id;
+        break;
+      }
+    }
+    if (active !== current) {
+      current = active;
+      tocLinks.forEach(function(link) {
+        link.classList.toggle('toc-active', link.getAttribute('href') === '#' + active);
+      });
+    }
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>
