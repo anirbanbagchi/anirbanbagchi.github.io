@@ -136,7 +136,8 @@ a:hover {
   text-decoration: none;
 }
 
-.wordmark-short { display: none; }
+.site-wordmark .wordmark-full  { display: inline !important; }
+.site-wordmark .wordmark-short { display: none   !important; }
 
 .connect-link {
   display: flex;
@@ -1020,8 +1021,8 @@ div.highlight:hover .copy-btn { opacity: 1; }
 
   .site-footer-inner { flex-direction: column; align-items: flex-start; }
 
-  .wordmark-full { display: none; }
-  .wordmark-short { display: inline; }
+  .site-wordmark .wordmark-full  { display: none   !important; }
+  .site-wordmark .wordmark-short { display: inline !important; }
 }
 
 /* ============================================================
