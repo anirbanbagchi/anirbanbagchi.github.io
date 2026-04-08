@@ -1,0 +1,18 @@
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-wordmark" href="/">{{ site.name }}</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link{% if page.url == '/' %} active{% endif %}" href="/">About</a>
+      <a class="nav-link{% if page.url contains '/writing' %} active{% endif %}" href="/writing">Writing</a>
+      <a class="nav-link{% if page.url contains '/archive' %} active{% endif %}" href="/archive">Archive</a>
+      <a class="nav-link{% if page.url contains '/tags' %} active{% endif %}" href="/tags">Tags</a>
+      <a class="nav-link nav-search{% if page.url contains '/search' %} active{% endif %}" href="/search" aria-label="Search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle light / dark">
+      <span class="theme-icon theme-icon-light">&#9788;</span>
+      <span class="theme-icon theme-icon-dark">&#9790;</span>
+    </button>
+  </div>
+</header>

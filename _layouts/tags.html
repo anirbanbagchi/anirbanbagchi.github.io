@@ -1,0 +1,49 @@
+---
+layout: default
+---
+
+<h1 class="page-heading">{{ page.title }}</h1>
+
+{% if site.posts.size == 0 %}
+<p class="empty-state">No posts yet.</p>
+{% else %}
+
+{% assign all_tags = site.posts | map: 'categories' | join: ',' | split: ',' | uniq | sort %}
+
+<div class="tag-cloud">
+  {% for tag in all_tags %}
+    {% assign tag_stripped = tag | strip %}
+    {% if tag_stripped != "" %}
+      {% assign count = 0 %}
+      {% for post in site.posts %}
+        {% if post.categories contains tag_stripped %}
+          {% assign count = count | plus: 1 %}
+        {% endif %}
+      {% endfor %}
+      <a href="#{{ tag_stripped | slugify }}" class="tag-pill">
+        {{ tag_stripped }} <span class="tag-count">{{ count }}</span>
+      </a>
+    {% endif %}
+  {% endfor %}
+</div>
+
+{% for tag in all_tags %}
+  {% assign tag_stripped = tag | strip %}
+  {% if tag_stripped != "" %}
+    <div class="tag-group" id="{{ tag_stripped | slugify }}">
+      <h3 class="tag-group-title">{{ tag_stripped }}</h3>
+      <ul class="tag-post-list">
+        {% for post in site.posts %}
+          {% if post.categories contains tag_stripped %}
+            <li>
+              <span class="tag-post-date">{{ post.date | date: "%b %-d, %Y" }}</span>
+              <a href="{{ post.url }}">{{ post.title }}</a>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+{% endfor %}
+
+{% endif %}

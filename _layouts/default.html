@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% if page.title %}{{ page.title }} &ndash; {% endif %}{{ site.name }}</title>
+  {% seo %}
+  {% if site.og_image and site.og_image != "" %}
+    {% unless page.image %}
+  <meta property="og:image" content="{{ site.og_image | prepend: site.url }}" />
+    {% endunless %}
+  {% endif %}
+  <link rel="stylesheet" href="/css/blog.css" />
+  <link rel="stylesheet" href="/css/syntax.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="alternate" type="application/atom+xml" title="{{ site.name }}" href="/feed.xml" />
+  <!-- Apply saved theme before first paint to prevent flash -->
+  <script>
+    (function() {
+      var saved = localStorage.getItem('theme');
+      var preferred = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', preferred);
+    })();
+  </script>
+</head>
+<body>
+
+  {% include analytics.html %}
+  {% include header.html %}
+
+  <main class="site-main">
+    <div class="content-wrap">
+      <div class="post-column">
+        {{ content }}
+      </div>
+      {% include sidebar.html %}
+    </div>
+  </main>
+
+  {% include footer.html %}
+  {% include copy-code.html %}
+  {% include theme-toggle.html %}
+  {% include progress-bar.html %}
+  {% include back-to-top.html %}
+  {% include scroll-header.html %}
+
+</body>
+</html>

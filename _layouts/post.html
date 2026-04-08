@@ -1,0 +1,101 @@
+---
+layout: default
+---
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | jsonify }},
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  {% if page.last_modified_at %}"dateModified": "{{ page.last_modified_at | date_to_xmlschema }}",{% else %}"dateModified": "{{ page.date | date_to_xmlschema }}",{% endif %}
+  "author": {
+    "@type": "Person",
+    "name": {{ site.author.name | jsonify }},
+    "url": {{ site.url | jsonify }}
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": {{ site.author.name | jsonify }}
+  },
+  "description": {{ page.excerpt | strip_html | strip_newlines | truncate: 200 | jsonify }},
+  "url": {{ page.url | prepend: site.url | jsonify }}{% if page.image %},
+  "image": {{ page.image | prepend: site.url | jsonify }}{% endif %}
+}
+</script>
+
+<article class="blog-main">
+  <h1 class="blog-post-title">{{ page.title }}</h1>
+
+  <div class="blog-post-meta">
+    <span>{{ page.date | date_to_long_string }}</span>
+    {% if page.last_modified_at %}
+      <span>&middot;</span>
+      <span class="post-updated" title="Last updated">Updated {{ page.last_modified_at | date: "%b %-d, %Y" }}</span>
+    {% endif %}
+    <span>&middot;</span>
+    {% assign words = content | number_of_words %}
+    {% if words < 360 %}
+      <span>~1 min read</span>
+    {% else %}
+      <span>~{{ words | divided_by: 180 }} min read</span>
+    {% endif %}
+    {% for cat in page.categories %}
+      <a href="/tags#{{ cat | slugify }}" class="badge">{{ cat }}</a>
+    {% endfor %}
+  </div>
+
+  {% include series-nav.html %}
+
+  {% if page.toc != false %}
+    {% include toc.html html=content %}
+  {% endif %}
+
+  {{ content }}
+</article>
+
+<nav class="blog-post-nav">
+  {% if page.previous %}
+    <div class="post-nav-item post-nav-prev">
+      <span class="post-nav-label">Previous</span>
+      <a href="{{ page.previous.url }}">{{ page.previous.title }}</a>
+    </div>
+  {% else %}
+    <span></span>
+  {% endif %}
+  {% if page.next %}
+    <div class="post-nav-item post-nav-next">
+      <span class="post-nav-label">Next</span>
+      <a href="{{ page.next.url }}">{{ page.next.title }}</a>
+    </div>
+  {% endif %}
+</nav>
+
+{% include share.html %}
+
+{% assign related = "" | split: "" %}
+{% for post in site.posts %}
+  {% if post.url != page.url %}
+    {% for cat in page.categories %}
+      {% if post.categories contains cat %}
+        {% unless related contains post %}
+          {% assign related = related | push: post %}
+        {% endunless %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endfor %}
+
+{% if related.size > 0 %}
+<div class="related-posts">
+  <h4 class="related-posts-title">Related Posts</h4>
+  {% for post in related limit: 3 %}
+    <div class="related-post-item">
+      <span class="related-post-date">{{ post.date | date: "%b %-d, %Y" }}</span>
+      <a href="{{ post.url }}">{{ post.title }}</a>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% include comments.html %}

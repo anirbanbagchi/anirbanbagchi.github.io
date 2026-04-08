@@ -1,0 +1,17 @@
+<script>
+(function() {
+  var header = document.querySelector('.site-header');
+  if (!header) return;
+  var lastY = 0;
+
+  window.addEventListener('scroll', function() {
+    var y = window.scrollY;
+    if (y > 60) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+    lastY = y;
+  }, { passive: true });
+})();
+</script>

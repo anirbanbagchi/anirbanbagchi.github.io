@@ -1,0 +1,25 @@
+<script>
+(function () {
+  document.querySelectorAll('div.highlight').forEach(function (block) {
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = 'Copy';
+    btn.setAttribute('aria-label', 'Copy code to clipboard');
+
+    block.style.position = 'relative';
+    block.appendChild(btn);
+
+    btn.addEventListener('click', function () {
+      var code = block.querySelector('code') || block.querySelector('pre');
+      var text = code ? code.innerText : block.innerText;
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
+      }).catch(function () {
+        btn.textContent = 'Failed';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
+      });
+    });
+  });
+})();
+</script>

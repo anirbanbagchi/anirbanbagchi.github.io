@@ -1,0 +1,5 @@
+{% assign callout_type = include.type | default: "note" %}
+<div class="callout callout-{{ callout_type }}" role="note">
+  <span class="callout-icon" aria-hidden="true">{% if callout_type == "note" %}ℹ{% elsif callout_type == "tip" %}💡{% elsif callout_type == "warning" %}⚠{% elsif callout_type == "danger" %}🚨{% else %}ℹ{% endif %}</span>
+  <div class="callout-body">{{ include.content | markdownify }}</div>
+</div>

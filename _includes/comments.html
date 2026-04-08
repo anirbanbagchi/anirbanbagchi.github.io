@@ -1,0 +1,20 @@
+{% if site.giscus.repo_id and site.giscus.repo_id != "" %}
+<div class="comments-section mt-5 pt-4 border-top">
+  <h4 class="comments-title">Comments</h4>
+  <script src="https://giscus.app/client.js"
+    data-repo="{{ site.giscus.repo }}"
+    data-repo-id="{{ site.giscus.repo_id }}"
+    data-category="{{ site.giscus.category }}"
+    data-category-id="{{ site.giscus.category_id }}"
+    data-mapping="{{ site.giscus.mapping }}"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="bottom"
+    data-theme="{{ site.giscus.theme }}"
+    data-lang="en"
+    crossorigin="anonymous"
+    async>
+  </script>
+</div>
+{% endif %}

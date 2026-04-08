@@ -1,0 +1,41 @@
+---
+title: Writing
+layout: default
+permalink: /writing/
+---
+
+{% if paginator.posts.size == 0 %}
+<p class="empty-state">No posts yet. Check back soon.</p>
+{% endif %}
+
+{% assign welcome = site.posts | where: "title", "Welcome to My Site" | first %}
+<div class="writing-intro">
+  <p>Thoughts on data architecture, engineering, and building data platforms at scale.{% if welcome %} <a href="{{ welcome.url }}">Start here &rarr;</a>{% endif %}</p>
+</div>
+
+{% for post in paginator.posts %}
+<div class="blog-post">
+  <h2 class="blog-post-title">
+    <a href="{{ post.url }}">{{ post.title }}</a>
+  </h2>
+  <div class="blog-post-meta">
+    <span>{{ post.date | date_to_long_string }}</span>
+    <span>&middot;</span>
+    {% assign post_words = post.content | number_of_words %}
+    {% if post_words < 360 %}
+      <span>~1 min read</span>
+    {% else %}
+      <span>~{{ post_words | divided_by: 180 }} min read</span>
+    {% endif %}
+    {% for cat in post.categories %}
+      <a href="/tags#{{ cat | slugify }}" class="badge">{{ cat }}</a>
+    {% endfor %}
+  </div>
+  <div class="blog-post-excerpt">
+    {{ post.excerpt }}
+  </div>
+  <a class="read-more" href="{{ post.url }}">Read post &rarr;</a>
+</div>
+{% endfor %}
+
+{% include globalpagenator.html %}

@@ -1,0 +1,28 @@
+{% capture tocContent %}{{ include.html }}{% endcapture %}
+{% assign headers = tocContent | split: '<h' %}
+{% assign hasToc = false %}
+{% for header in headers %}
+  {% assign level = header | slice: 0 %}
+  {% if level == '2' or level == '3' %}
+    {% assign hasToc = true %}
+  {% endif %}
+{% endfor %}
+
+{% if hasToc %}
+<nav class="toc-nav" id="toc">
+  <p class="toc-title">In this post</p>
+  <ul class="toc-list list-unstyled">
+    {% for header in headers %}
+      {% assign level = header | slice: 0 %}
+      {% if level == '2' or level == '3' %}
+        {% assign labelAndRest = header | split: '>' %}
+        {% assign labelRaw = labelAndRest[1] | split: '<' | first | strip_html | strip %}
+        {% assign anchorId = labelRaw | downcase | replace: ' ', '-' | remove: '.' | remove: '(' | remove: ')' | remove: ':' | remove: '/' | remove: "'" | remove: '"' | remove: '`' %}
+        <li class="toc-item toc-level-{{ level }}">
+          <a href="#{{ anchorId }}">{{ labelRaw }}</a>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}

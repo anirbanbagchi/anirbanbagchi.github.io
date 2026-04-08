@@ -1,0 +1,15 @@
+{% if paginator.total_pages > 1 %}
+<nav class="blog-pagination">
+  {% if paginator.previous_page %}
+    <a class="btn" href="{{ paginator.previous_page_path | prepend: site.baseurl }}">&larr; Newer</a>
+  {% else %}
+    <span class="btn disabled">&larr; Newer</span>
+  {% endif %}
+
+  {% if paginator.next_page %}
+    <a class="btn" href="{{ paginator.next_page_path | prepend: site.baseurl }}">Older &rarr;</a>
+  {% else %}
+    <span class="btn disabled">Older &rarr;</span>
+  {% endif %}
+</nav>
+{% endif %}

@@ -1,0 +1,24 @@
+{% if page.series %}
+  {% assign series_posts = site.posts | where: "series", page.series | sort: "series_part" %}
+  {% if series_posts.size > 1 %}
+  <div class="series-nav">
+    <div class="series-nav-header">
+      <span class="series-label">Series</span>
+      <span class="series-title">{{ page.series }}</span>
+      <span class="series-count">{{ series_posts.size }} parts</span>
+    </div>
+    <ol class="series-list">
+      {% for sp in series_posts %}
+        <li class="series-item{% if sp.url == page.url %} series-item-current{% endif %}">
+          {% if sp.url == page.url %}
+            <span class="series-item-title">{{ sp.title }}</span>
+            <span class="series-badge">Current</span>
+          {% else %}
+            <a href="{{ sp.url }}" class="series-item-title">{{ sp.title }}</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endif %}
+{% endif %}

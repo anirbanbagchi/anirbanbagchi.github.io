@@ -1,0 +1,58 @@
+name: Anirban Bagchi
+title: Anirban Bagchi
+description: "Data Architecture & Engineering Leader | Chicago, IL"
+url: "https://anirbanbagchi.github.io"
+baseurl: ""
+
+author:
+  name: Anirban Bagchi
+  email: Anirban.Bagchi.in@gmail.com
+  github: anirbanbagchi
+  linkedin: bagchianirban
+  twitter: anirbanbagchi
+
+# SEO
+social:
+  name: Anirban Bagchi
+  links:
+    - https://github.com/anirbanbagchi
+    - https://www.linkedin.com/in/bagchianirban/
+
+# Google Analytics — replace with your Measurement ID (G-XXXXXXXXXX)
+google_analytics: ""
+
+# Newsletter — set your Buttondown/Substack URL, or leave blank to hide
+newsletter_url: ""
+
+# Default Open Graph image (relative path, e.g. /assets/og-default.png)
+# Individual posts can override with `image: /assets/my-post.png` in front matter
+og_image: ""
+
+# Giscus comments — fill these in after setting up at https://giscus.app
+giscus:
+  repo: "anirbanbagchi/anirbanbagchi.github.io"
+  repo_id: ""
+  category: "General"
+  category_id: ""
+  mapping: "pathname"
+  theme: "light"
+
+markdown: kramdown
+kramdown:
+  input: "GFM"
+  hard_wrap: false
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: "highlight"
+
+highlighter: rouge
+permalink: pretty
+
+paginate: 5
+paginate_path: "/writing/page:num/"
+
+plugins:
+  - jekyll-paginate
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
