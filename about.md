@@ -37,23 +37,129 @@ permalink: /
   </div>
 </section>
 
-<div class="kpi-grid">
-  <div class="kpi-card">
-    <div class="kpi-number" data-count="14" data-suffix="+">14+</div>
-    <div class="kpi-label">Years of Experience</div>
-  </div>
-  <div class="kpi-card">
-    <div class="kpi-number" data-count="10">10</div>
-    <div class="kpi-label">Certifications</div>
-  </div>
-  <div class="kpi-card">
-    <div class="kpi-number" data-count="360" data-suffix="h+">360h+</div>
-    <div class="kpi-label">Annual Hours Saved</div>
-    <div class="kpi-sublabel">via compliance automation</div>
-  </div>
-  <div class="kpi-card">
-    <div class="kpi-number kpi-number--sm">AWS &amp; Azure</div>
-    <div class="kpi-label">Cloud Platforms</div>
+<div class="skills-section">
+  <h2 class="about-section-title">Skills &amp; Toolset</h2>
+  <div class="skills-table">
+    <div class="skill-row">
+      <span class="skill-category">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        Data Platforms
+      </span>
+      <div class="skill-tags">
+        <span class="skill-tag">Databricks</span>
+        <span class="skill-tag">Apache Spark</span>
+        <span class="skill-tag">Delta Lake</span>
+        <span class="skill-tag">Dremio</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <span class="skill-category">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Streaming &amp; Integration
+      </span>
+      <div class="skill-tags">
+        <span class="skill-tag">Kafka</span>
+        <span class="skill-tag">Redpanda</span>
+        <span class="skill-tag">Airflow</span>
+        <span class="skill-tag">SSIS</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <span class="skill-category">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+        Cloud
+      </span>
+      <div class="skill-tags">
+        <span class="skill-tag">AWS (Lambda, S3, EC2)</span>
+        <span class="skill-tag">Azure (ADLS Gen2, Synapse, ADF)</span>
+        <span class="skill-tag">Terraform</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <span class="skill-category">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        Programming
+      </span>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">C#</span>
+        <span class="skill-tag">.NET</span>
+        <span class="skill-tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <span class="skill-category">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4.03 3-9 3S3 13.66 3 12"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg>
+        Databases
+      </span>
+      <div class="skill-tags">
+        <span class="skill-tag">SQL Server</span>
+        <span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">Oracle</span>
+        <span class="skill-tag">Neo4j</span>
+        <span class="skill-tag">Redis</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <span class="skill-category">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+        API &amp; Backend
+      </span>
+      <div class="skill-tags">
+        <span class="skill-tag">FastAPI</span>
+        <span class="skill-tag">Flask</span>
+        <span class="skill-tag">Django</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <span class="skill-category">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        DevOps &amp; Infra
+      </span>
+      <div class="skill-tags">
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">Kubernetes</span>
+        <span class="skill-tag">CI/CD</span>
+        <span class="skill-tag">Azure DevOps</span>
+        <span class="skill-tag">GitHub Actions</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <span class="skill-category">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        BI &amp; Analytics
+      </span>
+      <div class="skill-tags">
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">Tableau</span>
+        <span class="skill-tag">SSRS</span>
+        <span class="skill-tag">Apache Superset</span>
+        <span class="skill-tag">Metabase</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <span class="skill-category">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        MDM &amp; Governance
+      </span>
+      <div class="skill-tags">
+        <span class="skill-tag">Profisee</span>
+        <span class="skill-tag">Reltio</span>
+        <span class="skill-tag">Microsoft MDS</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <span class="skill-category">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        Monitoring
+      </span>
+      <div class="skill-tags">
+        <span class="skill-tag">Datadog</span>
+        <span class="skill-tag">Splunk</span>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -121,41 +227,28 @@ permalink: /
       <div class="ab-timeline-item">
         <div class="ab-timeline-dot ab-timeline-dot--current"></div>
         <div class="ab-timeline-body">
-          <span class="ab-timeline-period">2025 &ndash; Present</span>
+          <span class="ab-timeline-period">May 2025 &ndash; Present</span>
           <span class="ab-timeline-company">Edwards Lifesciences</span>
+          <span class="ab-timeline-role">Manager, Data Engineering</span>
         </div>
       </div>
       <div class="ab-timeline-item">
         <div class="ab-timeline-dot"></div>
         <div class="ab-timeline-body">
-          <span class="ab-timeline-period">2021 &ndash; 2025</span>
+          <span class="ab-timeline-period">Jul 2021 &ndash; May 2025</span>
           <span class="ab-timeline-company">StoneX Group Inc.</span>
+          <span class="ab-timeline-role">Engineering Manager, Data</span>
         </div>
       </div>
       <div class="ab-timeline-item">
         <div class="ab-timeline-dot"></div>
         <div class="ab-timeline-body">
-          <span class="ab-timeline-period">2012 &ndash; 2021</span>
+          <span class="ab-timeline-period">Jun 2012 &ndash; Jul 2021</span>
           <span class="ab-timeline-company">Cognizant Technology Solutions</span>
+          <span class="ab-timeline-role">Technical Lead</span>
         </div>
       </div>
     </div>
-  </div>
-
-  <div class="about-bottom-col">
-    <h2 class="about-section-title">Certifications</h2>
-    <ul class="cert-list">
-      <li class="cert-item"><span class="cert-dot"></span>Azure Databricks Platform Architect</li>
-      <li class="cert-item"><span class="cert-dot"></span>AWS Databricks Platform Architect</li>
-      <li class="cert-item"><span class="cert-dot"></span>DP-200: Implementing Azure Data Solutions</li>
-      <li class="cert-item"><span class="cert-dot"></span>AZ-900: Azure Fundamentals</li>
-      <li class="cert-item"><span class="cert-dot"></span>Databricks Lakehouse Fundamentals</li>
-      <li class="cert-item"><span class="cert-dot"></span>Databricks Generative AI Fundamentals</li>
-      <li class="cert-item"><span class="cert-dot"></span>Azure SQL DBA</li>
-      <li class="cert-item"><span class="cert-dot"></span>ITIL 2011 Foundation</li>
-      <li class="cert-item"><span class="cert-dot"></span>Advanced AI Apps with Prompt Flow</li>
-      <li class="cert-item"><span class="cert-dot"></span>DevOps for DBA</li>
-    </ul>
 
     <h2 class="about-section-title about-section-title--spaced">Education</h2>
     <div class="edu-card">
@@ -164,30 +257,69 @@ permalink: /
       <p class="edu-year">2007 &ndash; 2011</p>
     </div>
   </div>
-</div>
 
-<script>
-(function() {
-  var nums = document.querySelectorAll('.kpi-number[data-count]');
-  if (!nums.length || !window.IntersectionObserver) return;
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (!entry.isIntersecting) return;
-      var el = entry.target;
-      var target = parseInt(el.dataset.count, 10);
-      var suffix = el.dataset.suffix || '';
-      var duration = 900;
-      var start = performance.now();
-      function tick(now) {
-        var p = Math.min((now - start) / duration, 1);
-        var eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(eased * target) + suffix;
-        if (p < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-      observer.unobserve(el);
-    });
-  }, { threshold: 0.6 });
-  nums.forEach(function(n) { observer.observe(n); });
-})();
-</script>
+  <div class="about-bottom-col">
+    <h2 class="about-section-title">Certifications</h2>
+    <div class="cert-groups">
+
+      <div class="cert-group">
+        <p class="cert-platform-label cert-platform-label--databricks">Databricks</p>
+        <div class="cert-cards">
+          <div class="cert-card cert-card--databricks">
+            <svg class="cert-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            Azure Databricks Platform Architect
+          </div>
+          <div class="cert-card cert-card--databricks">
+            <svg class="cert-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            AWS Databricks Platform Architect
+          </div>
+          <div class="cert-card cert-card--databricks">
+            <svg class="cert-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            Databricks Lakehouse Fundamentals
+          </div>
+          <div class="cert-card cert-card--databricks">
+            <svg class="cert-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            Databricks Generative AI Fundamentals
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-group">
+        <p class="cert-platform-label cert-platform-label--azure">Microsoft Azure</p>
+        <div class="cert-cards">
+          <div class="cert-card cert-card--azure">
+            <svg class="cert-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            DP-200: Implementing Azure Data Solutions
+          </div>
+          <div class="cert-card cert-card--azure">
+            <svg class="cert-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            AZ-900: Azure Fundamentals
+          </div>
+          <div class="cert-card cert-card--azure">
+            <svg class="cert-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            Azure SQL DBA
+          </div>
+          <div class="cert-card cert-card--azure">
+            <svg class="cert-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            Advanced AI Apps with Prompt Flow
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-group">
+        <p class="cert-platform-label cert-platform-label--other">Other</p>
+        <div class="cert-cards">
+          <div class="cert-card cert-card--other">
+            <svg class="cert-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            ITIL 2011 Foundation
+          </div>
+          <div class="cert-card cert-card--other">
+            <svg class="cert-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            DevOps for DBA
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
