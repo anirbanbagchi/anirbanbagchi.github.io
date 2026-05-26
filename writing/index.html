@@ -10,7 +10,8 @@ permalink: /writing/
 
 {% assign welcome = site.posts | where: "title", "Welcome to My Site" | first %}
 <div class="writing-intro">
-  <p>Thoughts on data architecture, engineering, and building data platforms at scale.{% if welcome %} <a href="{{ welcome.url }}">Start here &rarr;</a>{% endif %}</p>
+  <h1 class="writing-hero-title">Writing</h1>
+  <p class="writing-hero-desc">Thoughts on data architecture, engineering, and building data platforms at scale.{% if welcome %} <a href="{{ welcome.url }}">Start here &rarr;</a>{% endif %}</p>
 </div>
 
 {% assign all_cats = "" | split: "" %}
@@ -39,22 +40,13 @@ permalink: /writing/
     <a href="{{ post.url }}">{{ post.title }}</a>
   </h2>
   <div class="blog-post-meta">
-    <span class="meta-item">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      {{ post.date | date_to_long_string }}
-    </span>
+    <span class="meta-item">{{ post.date | date_to_long_string }}</span>
     <span>&middot;</span>
     {% assign post_words = post.content | number_of_words %}
     {% if post_words < 360 %}
-      <span class="meta-item">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        ~1 min read
-      </span>
+      <span class="meta-item">~1 min read</span>
     {% else %}
-      <span class="meta-item">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        ~{{ post_words | divided_by: 180 }} min read
-      </span>
+      <span class="meta-item">~{{ post_words | divided_by: 180 }} min read</span>
     {% endif %}
     {% assign post_seconds = post.date | date: "%s" | plus: 0 %}
     {% assign now_seconds = site.time | date: "%s" | plus: 0 %}
