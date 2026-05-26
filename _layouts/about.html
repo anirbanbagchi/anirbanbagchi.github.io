@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% if page.title %}{{ page.title }} &ndash; {% endif %}{{ site.name }}</title>
+  {% seo %}
+  {% if page.description %}
+    <meta name="description" content="{{ page.description | strip_html | strip_newlines | truncate: 160 }}" />
+  {% elsif page.excerpt %}
+    <meta name="description" content="{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}" />
+  {% endif %}
+  <meta property="og:site_name" content="{{ site.name }}" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  {% if page.image %}
+    <meta property="og:image" content="{{ page.image | prepend: site.url }}" />
+    <meta name="twitter:image" content="{{ page.image | prepend: site.url }}" />
+  {% elsif site.og_image and site.og_image != "" %}
+    <meta property="og:image" content="{{ site.og_image | prepend: site.url }}" />
+    <meta name="twitter:image" content="{{ site.og_image | prepend: site.url }}" />
+  {% endif %}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@{{ site.author.twitter }}" />
+  <meta name="twitter:creator" content="@{{ site.author.twitter }}" />
+  <link rel="stylesheet" href="/css/blog.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="alternate" type="application/atom+xml" title="{{ site.name }}" href="/feed.xml" />
+  <script>
+    (function() {
+      var saved = localStorage.getItem('theme');
+      var preferred = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', preferred);
+    })();
+  </script>
+</head>
+<body>
+
+  {% include analytics.html %}
+  {% include header.html %}
+
+  <main class="site-main">
+    <div class="about-page">
+      {{ content }}
+    </div>
+  </main>
+
+  {% include footer.html %}
+  {% include theme-toggle.html %}
+  {% include back-to-top.html %}
+  {% include scroll-header.html %}
+  {% include keyboard-shortcuts.html %}
+
+</body>
+</html>
