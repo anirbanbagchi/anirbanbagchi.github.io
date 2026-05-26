@@ -20,11 +20,11 @@ bundle exec jekyll build                # production build → _site/
 
 ```
 _layouts/       # page templates: default, post, about, tags
-_includes/      # 23 reusable partials (header, footer, sidebar, TOC, etc.)
+_includes/      # reusable partials (header, footer, sidebar, TOC, etc.)
 _posts/         # blog posts (markdown)
 css/            # blog.css (main styles), syntax.css (Rouge highlighting)
 writing/        # /writing/ index page with paginator
-about.md        # home page (permalink: /)
+about.md        # home page (permalink: /, layout: about)
 _config.yml     # site-wide config: author, plugins, pagination, Giscus
 _site/          # generated output — not committed
 ```
@@ -56,8 +56,31 @@ toc: false              # disables table of contents (enabled by default)
 
 - All styles live in `css/blog.css`. Do not add `<style>` blocks to templates.
 - Design tokens are CSS custom properties in `:root` and `[data-theme="dark"]`.
-- Key variables: `--color-text`, `--color-accent`, `--color-surface`, `--color-border`, `--font-body`, `--font-mono`, `--radius`, `--shadow-sm`, `--shadow-md`.
+- Key variables: `--color-text`, `--color-accent`, `--color-surface`, `--color-border`, `--font-body`, `--font-mono`, `--radius`, `--radius-sm`, `--shadow-sm`, `--shadow-md`.
 - The about page uses the `about` layout (full-width, no sidebar). All other content pages use `default` (two-column: post column + sticky sidebar).
+- Use inline SVGs with `currentColor` for all icons — no external CDN, automatic dark mode adaptation.
+
+## About Page (`about.md`) Structure
+
+The home page (`permalink: /`, `layout: about`) is a full-width executive dashboard with these sections in order:
+
+1. **Hero** — avatar, name, role, location, social links, CTA
+2. **Skills & Toolset** — `.skills-table` with SVG icon + category + skill tags (10 rows)
+3. **About summary** — prose paragraph
+4. **Featured Work** — `.works-grid` (5 cards: Global Customer Data Hub, PHI/HIPAA, MDM, SOX, Lakehouse)
+5. **Bottom two-column grid** (`.about-bottom-grid`):
+   - Left: `.ab-timeline` (employment) + `.edu-card` (education)
+   - Right: `.cert-groups` (certifications grouped by platform)
+
+Certifications are grouped by platform: **Databricks** (`#e8320e`), **Microsoft Azure** (`#0078D4`), **Other** (muted). Each group has a `.cert-platform-label` and a 2-column `.cert-cards` grid. Cards use a colored left border and shield-check SVG icon.
+
+## Sidebar (`_includes/sidebar.html`) Structure
+
+1. **Bio** — avatar + tagline
+2. **Recent** — last 5 posts
+3. **Archive** — `<details>/<summary>` tree grouped by Year → Month → Day. No JS. Most recent year/month open by default.
+4. **Browse** — Tags link, RSS feed
+5. **Connect** — GitHub, LinkedIn, Email with SVG icons
 
 ## Non-Obvious Behaviours
 
@@ -66,3 +89,5 @@ toc: false              # disables table of contents (enabled by default)
 - **Analytics / newsletter:** Disabled by default (empty strings in `_config.yml`). Set `ga_measurement_id` or `newsletter_url` to enable.
 - **Theme flash prevention:** A blocking inline script in `<head>` reads `localStorage` and sets `data-theme` before first paint. Do not remove it.
 - **`_site/` is git-ignored.** GitHub Actions runs the build on its own.
+- **MD033 warnings** (inline HTML in `.md` files) are harmless — Jekyll processes HTML in markdown correctly.
+- **Nav links** use `border-radius: 980px` (pill shape). Active state has `border: 1px solid var(--color-border)`. Do not change to rectangular.

@@ -17,6 +17,38 @@
       {% endfor %}
     </ul>
   </div>
+
+  <div class="sidebar-section">
+    <h4 class="sidebar-heading">Archive</h4>
+    {% assign postsByYear = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+    {% for year in postsByYear %}
+    <details class="sb-year" {% if forloop.first %}open{% endif %}>
+      <summary class="sb-year-label">
+        <svg class="sb-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+        {{ year.name }}
+        <span class="sb-count">{{ year.items | size }}</span>
+      </summary>
+      {% assign postsByMonth = year.items | group_by_exp: "post", "post.date | date: '%B'" %}
+      {% for month in postsByMonth %}
+      <details class="sb-month" {% if forloop.first and forloop.parentloop.first %}open{% endif %}>
+        <summary class="sb-month-label">
+          <svg class="sb-chevron" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          {{ month.name }}
+          <span class="sb-count">{{ month.items | size }}</span>
+        </summary>
+        <ul class="sb-post-list">
+          {% for post in month.items %}
+          <li class="sb-post-item">
+            <span class="sb-day">{{ post.date | date: "%d" }}</span>
+            <a href="{{ post.url }}" class="sb-post-link">{{ post.title }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </details>
+      {% endfor %}
+    </details>
+    {% endfor %}
+  </div>
   {% endif %}
 
   <div class="sidebar-section">
@@ -24,7 +56,6 @@
     <ul class="sidebar-list">
       {% if site.posts.size > 0 %}
         <li><a href="/tags">Posts by Tag</a></li>
-        <li><a href="/archive">Archive</a></li>
       {% endif %}
       <li><a href="/feed.xml">RSS Feed</a></li>
     </ul>
